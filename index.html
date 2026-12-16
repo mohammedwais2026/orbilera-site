@@ -184,19 +184,12 @@ footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer .br
 .js [data-r]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.js [data-r].in{opacity:1;transform:none}
 /* visit sheet */
 .sheet{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:16px;background:rgba(5,5,6,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.sheet.on{display:grid}
-.sheet .box{width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;border-radius:28px;padding:clamp(22px,4vw,36px);background:#121214;color:#ebe8e1;border:1px solid rgba(235,232,225,.16);animation:pop .4s var(--ease)}
+.sheet .box{width:min(900px,100%);max-height:calc(100dvh - 32px);overflow:auto;border-radius:28px;padding:clamp(22px,4vw,36px);background:#121214;color:#ebe8e1;border:1px solid rgba(235,232,225,.16);animation:pop .4s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.98)}}
 .sheet .x{float:right;width:40px;height:40px;border-radius:50%;background:rgba(235,232,225,.1);font-size:20px}
-.dots{display:flex;gap:6px;margin:6px 0 22px}.dots i{height:3px;flex:1;border-radius:3px;background:rgba(235,232,225,.15);transition:background .3s}.dots i.on{background:#ebe8e1}
 .sheet h3{font-size:34px;line-height:1.05}.sheet .sub{color:#a59f93;margin:8px 0 20px;font-size:15.5px}
-.sheet label{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a59f93;margin:16px 0 6px}
-.sheet input{width:100%;font:inherit;font-size:17px;color:#ebe8e1;background:rgba(235,232,225,.06);border:1px solid rgba(235,232,225,.18);border-radius:14px;padding:14px 16px;outline:none}.sheet input:focus{border-color:#ebe8e1}
-.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{border:1px solid rgba(235,232,225,.2);border-radius:999px;padding:11px 17px;min-height:46px;font-size:15px;transition:all .2s}.pick button.on{background:#ebe8e1;color:#0b0b0d;border-color:transparent}
-.nav2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}.nav2 .pill{background:#ebe8e1;color:#0b0b0d;padding:6px 24px;box-shadow:none}.nav2 #back{color:#a59f93;padding:12px 4px;white-space:nowrap}.nav2 .pill{white-space:nowrap}
-.cal{border:1px solid rgba(235,232,225,.16);border-radius:18px;padding:14px}.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.calh b{font-family:var(--serif,inherit);font-size:22px;font-weight:500}.calh button{width:44px;height:44px;border-radius:50%;font-size:22px;color:#ebe8e1}.calh button:disabled{opacity:.25}
-.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cdow span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8d877c;padding:6px 0}
-.cgrid button{aspect-ratio:1;min-height:40px;border-radius:50%;font-size:15px;color:#ebe8e1;border:1px solid transparent;transition:all .2s}.cgrid button:hover:not(:disabled){border-color:rgba(235,232,225,.4)}.cgrid button:disabled{color:#55514a;cursor:default}.cgrid button.on{background:#ebe8e1;color:#0b0b0d}
-.pick button:disabled{opacity:.3;text-decoration:line-through;cursor:default;border-style:dashed}.chosen{margin-top:16px;font-size:16px;color:#ebe8e1}#gframe{width:100%;height:560px;border:0;border-radius:16px;background:#fff}
+#gframe{display:block;width:100%;height:min(680px,calc(100dvh - 250px));min-height:420px;border:0;border-radius:16px;background:#fff}
+@media(max-width:600px){.sheet{padding:8px}.sheet .box{padding:18px 12px;max-height:calc(100dvh - 16px);border-radius:22px}.sheet h3{font-size:29px}.sheet .sub{font-size:15px;margin:6px 0 14px}#gframe{height:calc(100dvh - 205px)}.sheet .tiny{margin-top:12px}}
 .sheet .tiny{font-size:13px;color:#8d877c;margin-top:16px}.sheet .tiny a{color:#ebe8e1;border-bottom:1px solid rgba(235,232,225,.3)}
 /* phone and tablet */
 @media(max-width:1020px){.sh nav,.sh .txt{display:none}
@@ -231,7 +224,7 @@ footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer .br
 <header class="sh"><div class="in">
   <a class="brand" href="#top"><svg><use href="#logo"/></svg>Orbilera</a>
   <nav><a href="#demo">See it work</a><a href="#what">What we build</a><a href="#hours">Your hours</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
-  <a class="cta" href="mailto:orbilera@gmail.com?subject=Request%20a%20visit" data-visit>Request a visit</a>
+  <a class="cta" href="mailto:orbilera@gmail.com?subject=Book%20a%20visit" data-visit>Book a visit</a>
   <i class="bar" id="bar"></i>
 </div></header>
 
@@ -246,7 +239,7 @@ footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer .br
       <div class="mid">
         <svg class="mark" data-r><use href="#logo"/></svg>
         <h1 data-r>More orders. The <em>same office team.</em></h1>
-        <a class="pill" href="mailto:orbilera@gmail.com?subject=Request%20a%20visit" data-visit data-r><i><svg><use href="#cal"/></svg></i>Request a visit</a>
+        <a class="pill" href="mailto:orbilera@gmail.com?subject=Book%20a%20visit" data-visit data-r><i><svg><use href="#cal"/></svg></i>Book a visit</a>
         
         <div class="tags" data-r><span>Order entry</span><span>Quotes and POs</span><span>Invoices</span></div>
       </div>
@@ -260,7 +253,7 @@ footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer .br
     <div class="side">
       <div class="top">
         <div class="note glass" data-r><b>Get there first</b><p>The offices that stop retyping this year will be hard to catch next year.</p></div>
-        <a class="contact glass" href="mailto:orbilera@gmail.com?subject=Request%20a%20visit" data-visit data-r><svg class="ic"><use href="#i-mail"/></svg>Contact</a>
+        <a class="contact glass" href="mailto:orbilera@gmail.com?subject=Book%20a%20visit" data-visit data-r><svg class="ic"><use href="#i-mail"/></svg>Contact</a>
       </div>
       <div class="dock glass" data-r>
         <div class="two">
@@ -309,7 +302,7 @@ footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer .br
     <div class="c tilt" data-r><span class="ib"><svg><use href="#i-mail"/></svg></span><h3>Orders from email</h3><p>A customer emails a purchase order, like always. It is read and drafted in your system. Your person clicks approve.</p><a class="go" href="#demo" data-tab="orders">Watch this one →</a></div>
     <div class="c tilt" data-r><span class="ib"><svg><use href="#doc"/></svg></span><h3>Quotes and purchase orders</h3><p>Prepared from the documents that come in, ready for your person to check.</p><a class="go" href="#demo" data-tab="quotes">Watch this one →</a></div>
     <div class="c tilt" data-r><span class="ib"><svg><use href="#bill"/></svg></span><h3>Invoices</h3><p>A supplier invoice is read and matched to what was ordered. A person approves it.</p><a class="go" href="#demo" data-tab="invoices">Watch this one →</a></div>
-    <div class="c tilt" data-r><span class="ib"><svg><use href="#twice"/></svg></span><h3>The other retyping</h3><p>If someone types the same thing into two places, show us. That is where the hours go.</p><a class="go" href="mailto:orbilera@gmail.com?subject=Request%20a%20visit" data-visit>Show us at a visit →</a></div>
+    <div class="c tilt" data-r><span class="ib"><svg><use href="#twice"/></svg></span><h3>The other retyping</h3><p>If someone types the same thing into two places, show us. That is where the hours go.</p><a class="go" href="mailto:orbilera@gmail.com?subject=Book%20a%20visit" data-visit>Show us at a visit →</a></div>
   </div>
   <div class="center" style="margin-top:52px" data-r><div class="eye">Works with what you already run</div>
     <ul class="chipset"><li>Your email</li><li>Your order system</li><li>Your spreadsheets</li><li>Your accounting software</li></ul></div>
@@ -383,35 +376,21 @@ footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer .br
   <svg class="mark" data-r><use href="#logo"/></svg>
   <h2 data-r>Give us 15 minutes <em>at one desk.</em></h2>
   <p class="lead" style="margin-left:auto;margin-right:auto" data-r>We will tell you straight what is worth building first, and what is not.</p>
-  <div class="acts" data-r><a class="pill" href="mailto:orbilera@gmail.com?subject=Request%20a%20visit" data-visit><i><svg><use href="#cal"/></svg></i>Request a visit</a><a href="#how">See how it works →</a></div>
+  <div class="acts" data-r><a class="pill" href="mailto:orbilera@gmail.com?subject=Book%20a%20visit" data-visit><i><svg><use href="#cal"/></svg></i>Book a visit</a><a href="#how">See how it works →</a></div>
 </div></section>
 
 <footer><div class="w">
   <div><a class="brand" href="#top"><svg><use href="#logo"/></svg>Orbilera</a><p style="margin-top:14px;max-width:340px">Software that takes the retyping off your office team. Built in Dallas Fort Worth.</p></div>
-  <div><h5>Talk to us</h5><ul><li><a href="mailto:orbilera@gmail.com?subject=Request%20a%20visit" data-visit>Request a visit</a></li></ul></div>
+  <div><h5>Talk to us</h5><ul><li><a href="mailto:orbilera@gmail.com?subject=Book%20a%20visit" data-visit>Book a visit</a></li></ul></div>
   <div><h5>What we build</h5><ul><li><a href="/order-entry-automation/">Order entry automation</a></li><li><a href="/invoice-automation/">Invoice automation</a></li><li><a href="/custom-software-dallas/">Custom software in Dallas</a></li><li><a href="/software-for-distributors/">For distributors</a></li><li><a href="/software-for-manufacturers/">For manufacturers</a></li><li><a href="/software-for-contractors/">For contractors</a></li></ul></div>
   <div><h5>On this page</h5><ul><li><a href="#demo">See it work</a></li><li><a href="#hours">Your hours</a></li><li><a href="#faq">Questions</a></li></ul><p style="margin-top:18px">© 2026 Orbilera</p></div>
 </div></footer>
 
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Request a visit"><div class="box">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Book a visit"><div class="box">
   <button class="x" id="sx" type="button" aria-label="Close">×</button>
-  <div class="eye" style="color:#a59f93">Request a visit</div>
-  <div class="dots"><i></i><i></i><i></i></div>
-  <div class="pane"><h3>Who should we ask for?</h3><p class="sub">Fifteen minutes at one desk. Free, and no obligation.</p>
-    <label for="fn">Your name</label><input id="fn" autocomplete="name" placeholder="First and last name">
-    <label for="fc">Company</label><input id="fc" autocomplete="organization" placeholder="Company name">
-    <label for="fp">Best phone number</label><input id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(000) 000 0000"></div>
-  <div class="pane" hidden><h3>What gets typed twice?</h3><p class="sub">Pick any that fit. A rough guess is fine.</p>
-    <label>The work</label><div class="pick" id="pw"><button type="button">Orders from email</button><button type="button">Quotes</button><button type="button">Purchase orders</button><button type="button">Invoices</button><button type="button">Something else</button></div>
-    <label>About how many a week?</label><div class="pick one" id="pv"><button type="button">Under 50</button><button type="button">50 to 150</button><button type="button">150 to 400</button><button type="button">More than 400</button></div></div>
-  <div class="pane" hidden><h3>Pick a day and time.</h3><p class="sub">We come to your office anywhere in Dallas Fort Worth.</p>
-    <div id="gbook" hidden><iframe id="gframe" title="Pick a time" loading="lazy"></iframe></div>
-    <div id="ownbook"><div class="cal" id="cal"><div class="calh"><button type="button" id="cprev" aria-label="Earlier month">‹</button><b id="cmon"></b><button type="button" id="cnext" aria-label="Later month">›</button></div>
-      <div class="cgrid cdow"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div><div class="cgrid" id="cdays"></div></div>
-    <label id="tlab" hidden>Time, Central</label><div class="pick one" id="pt" hidden></div>
-    <p class="chosen" id="chosen" hidden></p></div>
-    <p class="tiny" id="btiny">This is a request. We confirm the time with you by phone or email. Nothing is stored on this site: Send opens your own email with these answers filled in.</p></div>
-  <div class="nav2"><button id="back" type="button" hidden>← Back</button><span></span><button class="pill" id="next" type="button">Next</button><a class="pill" id="send" href="mailto:orbilera@gmail.com" hidden>Send request</a></div>
+  <h3>Pick a day and time.</h3><p class="sub">Fifteen minutes at your office, anywhere in Dallas Fort Worth. Free, and no obligation.</p>
+  <iframe id="gframe" title="Pick a day and time" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2CCi2n5n-s_sf-lx4D26C-ZI4XNYoyQ_C2YBhyyVq_dbg24_qs677B9A2dfX6MdkTlItL4fn8v?gv=true"></iframe>
+  <p class="tiny">Calendar not showing? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2CCi2n5n-s_sf-lx4D26C-ZI4XNYoyQ_C2YBhyyVq_dbg24_qs677B9A2dfX6MdkTlItL4fn8v" target="_blank" rel="noopener">Open it in a new tab</a> or <a href="mailto:orbilera@gmail.com?subject=Book%20a%20visit">send an email</a>.</p>
 </div></div>
 
 
@@ -473,41 +452,13 @@ if(still||!('IntersectionObserver' in window)){$$('.ln,.fd,#mail',P).forEach(e=>
 else{new IntersectionObserver(e=>vis=e[0].isIntersecting,{threshold:.2}).observe(P);play()}
 // Hours calculator: orders a week x minutes each x 52 weeks.
 (()=>{const o=$('#co'),m=$('#cm');const upd=()=>{const h=o.value*m.value*52/60;$('#ch').textContent=(h>=100?Math.round(h/10)*10:Math.round(h)).toLocaleString('en-US');$('#cw').textContent=Math.max(1,Math.round(h/40));$('#cov').textContent=o.value;$('#cmv').textContent=m.value};o.oninput=m.oninput=upd;upd()})();
-// Request a visit: three short steps, then it opens the visitor's own email. Nothing is stored here.
-(()=>{const sh=$('#sheet'),panes=$$('.pane',sh);let st=0;
-const go=n=>{st=Math.max(0,Math.min(panes.length-1,n));panes.forEach((p,i)=>p.hidden=i!==st);$$('.dots i',sh).forEach((d,i)=>d.classList.toggle('on',i<=st));$('#back').hidden=st===0;$('#next').hidden=st===panes.length-1;$('#send').hidden=st!==panes.length-1;if(st===panes.length-1)build();$('.box',sh).scrollTop=0};
-// Booking calendar. Paste a Google Calendar appointment-schedule link in BOOK_URL to show live openings instead of this picker.
-const BOOK_URL='';
-const SLOTS=['8:00 AM','8:30 AM','9:00 AM','9:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM','12:00 PM','12:30 PM','1:00 PM','1:30 PM','2:00 PM','2:30 PM','3:00 PM','3:30 PM','4:00 PM','4:30 PM','5:00 PM'];
-// Hours we are not offering on a given day. The same day always shows the same hours. Sooner days have fewer left.
-const taken=d=>{const out=new Set(),days=Math.round((d-today)/864e5),n=days<=3?8:days<=10?6:4;let x=(d.getFullYear()*372+d.getMonth()*31+d.getDate())*2654435761>>>0;
-  while(out.size<n){x=(x*1664525+1013904223)>>>0;const i=x%SLOTS.length;out.add(i);if(x&256&&i+1<SLOTS.length&&out.size<n)out.add(i+1)}return out};
-const markSlots=()=>{const t=taken(day);$$('#pt button').forEach((b,i)=>{b.disabled=t.has(i);b.title=b.disabled?'Not available':'';if(b.disabled&&b.classList.contains('on')){b.classList.remove('on');slot=''}})};
-const today=new Date();today.setHours(0,0,0,0);const first=new Date(today);first.setDate(first.getDate()+1);const last=new Date(today);last.setDate(last.getDate()+35);
-let view=new Date(first.getFullYear(),first.getMonth(),1),day=null,slot='';
-const dayText=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
-const when=()=>BOOK_URL?'picked on the calendar':day&&slot?dayText(day)+' at '+slot+' Central':day?dayText(day)+', time not picked':'not picked';
-const drawCal=()=>{$('#cmon').textContent=view.toLocaleDateString('en-US',{month:'long',year:'numeric'});
-  const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate(),box=$('#cdays');box.innerHTML='';
-  for(let i=0;i<view.getDay();i++)box.appendChild(document.createElement('span'));
-  for(let i=1;i<=n;i++){const d=new Date(view.getFullYear(),view.getMonth(),i),b=document.createElement('button');b.type='button';b.textContent=i;
-    b.disabled=d<first||d>last||d.getDay()===0||d.getDay()===6;b.setAttribute('aria-label',dayText(d));if(day&&+d===+day)b.classList.add('on');
-    b.onclick=()=>{day=d;drawCal();$('#tlab').hidden=$('#pt').hidden=false;markSlots();showChosen();build()};box.appendChild(b)}
-  $('#cprev').disabled=view<=new Date(first.getFullYear(),first.getMonth(),1);$('#cnext').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>last};
-const showChosen=()=>{const c=$('#chosen');c.hidden=!(day&&slot);if(day&&slot)c.textContent='Requested: '+when()+'.'};
-$('#cprev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()};$('#cnext').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()};
-SLOTS.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{slot=b.classList.contains('on')?'':t;setTimeout(()=>{showChosen();build()})});$('#pt').appendChild(b)});
-if(BOOK_URL){$('#gbook').hidden=false;$('#ownbook').hidden=true;$('#gframe').src=BOOK_URL;$('#btiny').textContent='Pick a time above, then press Send so we know which desk to look at.'}else drawCal();
-const picked=id=>$$('#'+id+' .on').map(b=>b.textContent).join(', ')||'not said';
-const build=()=>{const v=id=>$('#'+id).value.trim()||'not said';const body=['Name: '+v('fn'),'Company: '+v('fc'),'Phone: '+v('fp'),'','What gets typed twice: '+picked('pw'),'About how many a week: '+picked('pv'),'','Requested time: '+when()].join('\n');
-  $('#send').href='mailto:orbilera@gmail.com?subject='+encodeURIComponent('Visit request: '+v('fc'))+'&body='+encodeURIComponent(body)};
-const open=()=>{sh.classList.add('on');document.body.style.overflow='hidden';go(0);if(fine)$('#fn').focus()},close=()=>{sh.classList.remove('on');document.body.style.overflow=''};
+// Book a visit. Google's booking page shows the real openings, takes the details and sends the invitation.
+(()=>{const sh=$('#sheet'),fr=$('#gframe');
+const open=()=>{if(!fr.src)fr.src=fr.dataset.src;sh.classList.add('on');document.body.style.overflow='hidden';$('#sx').focus({preventScroll:true})},close=()=>{sh.classList.remove('on');document.body.style.overflow=''};
 $$('[data-visit]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
-// The other pages link to /#visit, which opens the form.
+// The other pages link to /#visit, which opens the calendar.
 if(location.hash==='#visit')open();
-$('#sx').onclick=close;sh.addEventListener('click',e=>{if(e.target===sh)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-$('#next').onclick=()=>go(st+1);$('#back').onclick=()=>go(st-1);$('#send').addEventListener('click',()=>setTimeout(close,400));
-$$('.pick button',sh).forEach(b=>b.onclick=()=>{if(b.parentNode.classList.contains('one'))$$('button',b.parentNode).forEach(x=>x!==b&&x.classList.remove('on'));b.classList.toggle('on')})})();
+$('#sx').onclick=close;sh.addEventListener('click',e=>{if(e.target===sh)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
 </script>
 </body>
 </html>
