@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-hmSU1l6rgANJjyJjdqI5DSyZI8cwNNItGa/Qqhq5MD8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://calendar.google.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orbilera | Custom Software and Automation, Dallas Fort Worth</title>
 <meta name="description" content="Dallas Fort Worth automation agency for distributors, manufacturers and contractors. Custom software that types in your orders and invoices. Free demo.">
@@ -23,8 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
 <style>
-/* Section order and layout follow the REA capture of the reference site (13 Dec 2026). Theme, code, words and art are ours.
-   Theme: light is the default. Sections marked .night are always dark. */
+/* Theme: light is the default. Sections marked .night are always dark. */
 body,body[data-theme=light]{--bg:#eceae5;--bg2:#f6f5f1;--fg:#0b0b0d;--muted:#6f6a61;--line:rgba(11,11,13,.13);--card:rgba(255,255,255,.55);--btn:#0b0b0d;--btnfg:#eceae5;--shadow:0 30px 80px -34px rgba(11,11,13,.42)}
 body[data-theme=dark],.night{--bg:#0b0b0d;--bg2:#141416;--fg:#ebe8e1;--muted:#a59f93;--line:rgba(235,232,225,.16);--card:rgba(235,232,225,.055);--btn:#ebe8e1;--btnfg:#0b0b0d;--shadow:0 30px 90px -30px rgba(0,0,0,.95)}
 :root{--ease:cubic-bezier(.2,.7,.2,1)}
@@ -140,15 +141,21 @@ h1{font-size:clamp(46px,5.6vw,80px);line-height:.95;margin-top:30px}h1 em{displa
 .c h3{font-size:clamp(26px,2.6vw,32px);font-weight:500;margin-top:22px}.c p{color:var(--muted);margin-top:8px}
 .c .go{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;font-size:14.5px;border-bottom:1px solid transparent}.c .go:hover{border-color:var(--fg)}
 .chipset{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
-/* calculator */
-.calc{margin-top:48px;border-radius:30px;padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;box-shadow:var(--shadow)}
-.sl label{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--muted)}.sl label b{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:500;color:var(--fg)}
-.sl+.sl{margin-top:26px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin-top:4px}
-input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line);border-radius:3px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--fg);margin-top:-14px;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:grab}
-input[type=range]::-moz-range-track{height:3px;background:var(--line)}input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--fg)}
-.out{text-align:center}.out b{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(84px,12vw,150px);line-height:.85;display:block}.out span{display:block;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:14px}.out p{margin-top:16px;color:var(--muted)}
+/* day picker */
+.day{margin-top:48px;border-radius:30px;padding:clamp(18px,3vw,36px);display:grid;grid-template-columns:5fr 7fr;gap:clamp(20px,3vw,44px);box-shadow:var(--shadow)}
+.jobs{display:grid;gap:8px;align-content:start}
+.jobs button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:10px 20px;border:1px solid var(--line);border-radius:16px;font-size:17px;text-align:left;transition:background .25s,color .25s,border-color .25s}
+.jobs button:hover{border-color:var(--fg)}.jobs button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.jobs button span{opacity:0;transition:opacity .25s}.jobs button[aria-pressed=true] span{opacity:1}
+.swap{display:grid;gap:12px;align-content:stretch}
+.swap>div{border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.4vw,30px)}
+.swap h3{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:400;font-family:inherit;color:var(--muted)}
+.swap p{font-family:"Cormorant Garamond",serif;font-size:clamp(23px,2.2vw,30px);line-height:1.22;margin-top:10px;min-height:2.44em}
+.swap .was p{color:var(--muted)}.swap .now{background:var(--bg2);border-color:var(--fg)}
+.swap.go p{animation:fadein .45s var(--ease)}@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+.day .ask{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}.day .ask p{color:var(--muted);max-width:46ch}
+@media(max-width:1020px){.day{grid-template-columns:1fr}}
+@media(max-width:700px){.jobs{grid-template-columns:1fr 1fr}.jobs button{padding:8px 14px;font-size:15.5px;line-height:1.2}.jobs button span{display:none}.day .ask{justify-content:center;text-align:center}}
 /* numbers */
 .num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(46px,5vw,64px);line-height:1}.c .k{font-weight:500;margin-top:16px;color:var(--fg)}.c .k+p{font-size:15px;margin-top:6px}
 /* steps */
@@ -223,7 +230,7 @@ footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer .br
 
 <header class="sh"><div class="in">
   <a class="brand" href="#top"><svg><use href="#logo"/></svg>Orbilera</a>
-  <nav><a href="#demo">See it work</a><a href="#what">What we build</a><a href="#hours">Your hours</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
+  <nav><a href="#demo">See it work</a><a href="#what">What we build</a><a href="#day">Your day</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
   <a class="cta" href="mailto:orbilera@gmail.com?subject=Book%20a%20visit" data-visit>Book a visit</a>
   <i class="bar" id="bar"></i>
 </div></header>
@@ -308,48 +315,46 @@ footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer .br
     <ul class="chipset"><li>Your email</li><li>Your order system</li><li>Your spreadsheets</li><li>Your accounting software</li></ul></div>
 </div></section>
 
-<section id="hours" style="padding-top:0"><div class="w">
-  <div class="center"><div class="eye" data-r>Your hours</div>
-  <h2 data-r>How much typing <em>is it, really?</em></h2>
-  <p class="lead" data-r>Slide to your own numbers.</p></div>
-  <div class="calc glass" data-r>
-    <div>
-      <div class="sl"><label for="co">Orders a week <b id="cov">150</b></label><input id="co" type="range" min="10" max="600" step="10" value="150"></div>
-      <div class="sl"><label for="cm">Minutes to type each one <b id="cmv">6</b></label><input id="cm" type="range" min="1" max="20" step="1" value="6"></div>
-    </div>
-    <div class="out"><b id="ch">780</b><span>hours of typing a year</span><p>About <strong id="cw">20</strong> full work weeks for one person.</p><p class="fine">Orders a week × minutes each × 52 weeks. A work week is counted as 40 hours.</p></div>
+<section id="day" style="padding-top:0"><div class="w">
+  <div class="center"><div class="eye" data-r>Your day</div>
+  <h2 data-r>Where does your team's <em>time go?</em></h2>
+  <p class="lead" data-r>Pick the job that eats the most of it.</p></div>
+  <div class="day glass" data-r>
+    <div class="jobs" id="jobs"><button type="button" aria-pressed="true">Orders from email<span>→</span></button><button type="button" aria-pressed="false">Quotes<span>→</span></button><button type="button" aria-pressed="false">Invoices<span>→</span></button><button type="button" aria-pressed="false">Handwritten sheets<span>→</span></button><button type="button" aria-pressed="false">Time cards<span>→</span></button><button type="button" aria-pressed="false">Weekly reports<span>→</span></button></div>
+    <div class="swap" id="swap" aria-live="polite"><div class="was"><h3>Today</h3><p id="was">Someone opens the email, reads the PDF and types every line into your system.</p></div><div class="now"><h3>What we can build</h3><p id="now">The order is already filled in. Your person checks it and clicks approve.</p></div></div>
+    <div class="ask"><p>Is yours not on the list? Show us. We build around the way your office already works.</p><a class="pill" href="mailto:orbilera@gmail.com?subject=Book%20a%20visit" data-visit><i><svg><use href="#cal"/></svg></i>Show us at a visit</a></div>
   </div>
 </div></section>
 
 <section id="proof" class="night"><div class="w">
   <div class="center"><div class="eye" data-r>Before you pay anything</div>
-  <h2 data-r>See it work on <em>your own documents.</em></h2>
-  <p class="lead" data-r>You do not take our word for it. We build a working demo on a few of your past orders and you watch it read them.</p></div>
+  <h2 data-r>See it work <em>before you decide.</em></h2>
+  <p class="lead" data-r>You do not have to take our word for it. We build a demo around your own work, and you watch it run.</p></div>
   <div class="g4">
-    <div class="c" data-r><div class="num"><span data-count="15">15</span> min</div><p class="k">at one desk</p><p>We watch how the work gets done today.</p></div>
-    <div class="c" data-r><div class="num"><span data-count="3">3</span></div><p class="k">old documents from you</p><p>One easy, one messy, one that went wrong.</p></div>
-    <div class="c" data-r><div class="num">$0</div><p class="k">for the demo</p><p>You decide after you have seen it work.</p></div>
-    <div class="c" data-r><div class="num"><span data-count="1">1</span> desk</div><p class="k">to start</p><p>Add the next one only when the first pays off.</p></div>
+    <div class="c" data-r><div class="num"><span data-count="15">15</span> min</div><p class="k">at your office</p><p>We watch how your team works today.</p></div>
+    <div class="c" data-r><div class="num"><span data-count="2">2</span> checks</div><p class="k">on every entry</p><p>The software checks it, then your person approves it.</p></div>
+    <div class="c" data-r><div class="num">$0</div><p class="k">for the demo</p><p>If you do not like it, you owe nothing.</p></div>
+    <div class="c" data-r><div class="num"><span data-count="0">0</span></div><p class="k">systems to replace</p><p>It is built around what you already run.</p></div>
   </div>
 </div></section>
 
 <section id="how"><div class="w">
   <div class="eye" data-r>How it works</div>
-  <h2 data-r>One desk first. <em>The next when it has paid off.</em></h2>
-  <p class="lead" data-r>No long proposal. We watch one desk, show you a demo on your own documents, and you decide.</p>
+  <h2 data-r>We come in, find the wasted time, <em>and fix it.</em></h2>
+  <p class="lead" data-r>No homework and no long proposal. You see it working first, then you decide.</p>
   <ol class="stepper glass" data-r>
-    <li><i>01</i><span>Desk visit<small>15 minutes at your office</small></span></li>
-    <li><i>02</i><span>Three documents<small>Ones your team already handled</small></span></li>
-    <li><i>03</i><span>Free demo<small>Your documents, read and drafted</small></span></li>
-    <li><i>04</i><span>Built around you<small>Your steps and your system</small></span></li>
-    <li><i>05</i><span>It runs<small>Your team approves each one</small></span></li>
+    <li><i>01</i><span>We come in<small>And watch your team work</small></span></li>
+    <li><i>02</i><span>We find the time<small>Where the hours really go</small></span></li>
+    <li><i>03</i><span>Free demo<small>Made for your office</small></span></li>
+    <li><i>04</i><span>You decide<small>Not for you? You owe nothing</small></span></li>
+    <li><i>05</i><span>We build it in<small>Around the system you have</small></span></li>
   </ol>
   <div class="stack" id="stack">
-    <div class="sc" style="--i:0"><div class="in"><div><span class="no">Step 01</span><h3>We watch one desk</h3><p>Fifteen minutes with the person who does the typing, at your office. No slides and no prep.</p></div><div class="artbox"><svg class="art" viewBox="0 0 290 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="60" y="30" width="150" height="88" rx="8"/><path d="M40 132h190"/><path d="M78 52h70M78 68h110M78 84h50"/><circle class="pl" cx="236" cy="52" r="16"/><path d="M236 44v9l6 4"/></svg></div></div></div>
-    <div class="sc" style="--i:1"><div class="in"><div><span class="no">Step 02</span><h3>You send three old documents</h3><p>Real ones your team already handled: one easy, one messy, one that went wrong.</p></div><div class="artbox"><svg class="art" viewBox="0 0 290 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="34" width="110" height="78" rx="8"/><path d="M30 42l55 38 55-38"/><path class="mv" d="M150 73h44m-12-10l12 10-12 10"/><rect x="204" y="30" width="66" height="86" rx="6"/><path d="M216 50h42M216 66h42M216 82h28"/></svg></div></div></div>
-    <div class="sc" style="--i:2"><div class="in"><div><span class="no">Step 03</span><h3>A free demo, then a plan and a price</h3><p>You see your own documents read and drafted. Then we tell you what we would build first and what it costs.</p></div><div class="artbox"><svg class="art" viewBox="0 0 290 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="80" y="22" width="130" height="118" rx="8"/><path d="M98 48h94M98 66h94M98 84h60"/><path d="M98 112h40"/><path class="mv" d="M160 112h32"/></svg></div></div></div>
-    <div class="sc" style="--i:3"><div class="in"><div><span class="no">Step 04</span><h3>We build around your systems</h3><p>Your steps, your rules, your system. Nothing to replace and nothing new for your team to learn.</p></div><div class="artbox"><svg class="art" viewBox="0 0 290 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="50" width="70" height="50" rx="8"/><rect x="194" y="50" width="70" height="50" rx="8"/><circle class="pl" cx="145" cy="75" r="22"/><path d="M96 75h27M167 75h27"/><path d="M136 75l7 7 12-14"/></svg></div></div></div>
-    <div class="sc" style="--i:4"><div class="in"><div><span class="no">Step 05</span><h3>It runs, your person approves</h3><p>The software reads and types. Someone on your team checks each one and clicks approve.</p></div><div class="artbox"><svg class="art" viewBox="0 0 290 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="50" y="26" width="190" height="104" rx="10"/><path d="M70 52h90M70 70h120M70 88h70"/><rect class="pl" x="150" y="98" width="72" height="22" rx="11"/><path d="M176 109l5 5 9-10"/></svg></div></div></div>
+    <div class="sc" style="--i:0"><div class="in"><div><span class="no">Step 01</span><h3>We come in and watch</h3><p>We sit with your team at your office and see how the work gets done. No slides, and nothing for you to prepare.</p></div><div class="artbox"><svg class="art" viewBox="0 0 290 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="60" y="30" width="150" height="88" rx="8"/><path d="M40 132h190"/><path d="M78 52h70M78 68h110M78 84h50"/><circle class="pl" cx="236" cy="52" r="16"/><path d="M236 44v9l6 4"/></svg></div></div></div>
+    <div class="sc" style="--i:1"><div class="in"><div><span class="no">Step 02</span><h3>We find where the time goes</h3><p>The same thing typed twice. Math done by hand. Paper waiting on one person. We show you where we can save your team the most time.</p></div><div class="artbox"><svg class="art" viewBox="0 0 290 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="56" y="24" width="130" height="112" rx="8"/><path d="M74 48h94M74 68h70M74 88h94M74 108h50"/><circle class="pl" cx="200" cy="84" r="26"/><path d="M219 103l22 22"/></svg></div></div></div>
+    <div class="sc" style="--i:2"><div class="in"><div><span class="no">Step 03</span><h3>You get a free demo</h3><p>We build a demo of your custom software, made around what we saw at your office. Then we show it to you.</p></div><div class="artbox"><svg class="art" viewBox="0 0 290 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="80" y="22" width="130" height="118" rx="8"/><path d="M98 48h94M98 66h94M98 84h60"/><path d="M98 112h40"/><path class="mv" d="M160 112h32"/></svg></div></div></div>
+    <div class="sc" style="--i:3"><div class="in"><div><span class="no">Step 04</span><h3>You decide</h3><p>If you do not like it, you pay nothing and we shake hands. If you want it running in your office, that is when we start the full build.</p></div><div class="artbox"><svg class="art" viewBox="0 0 290 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="52" width="100" height="56" rx="28"/><path d="M70 70l20 20M90 70l-20 20"/><rect class="pl" x="160" y="52" width="100" height="56" rx="28"/><path d="M198 81l9 9 17-20"/></svg></div></div></div>
+    <div class="sc" style="--i:4"><div class="in"><div><span class="no">Step 05</span><h3>We build it into your day</h3><p>We build out the rest around the systems you already use. It does the typing, and your team approves every entry.</p></div><div class="artbox"><svg class="art" viewBox="0 0 290 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="50" width="70" height="50" rx="8"/><rect x="194" y="50" width="70" height="50" rx="8"/><circle class="pl" cx="145" cy="75" r="22"/><path d="M96 75h27M167 75h27"/><path d="M136 75l7 7 12-14"/></svg></div></div></div>
   </div>
 </div></section>
 
@@ -365,17 +370,17 @@ footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer .br
   <div class="faq" data-r>
     <div class="qa open"><button type="button">Does this replace my staff?<svg><use href="#chev"/></svg></button><div class="more"><div><p>No. It takes the retyping off their plate, so the same team can handle more work as you grow.</p></div></div></div>
     <div class="qa"><button type="button">Which systems does it work with?<svg><use href="#chev"/></svg></button><div class="more"><div><p>The ones you already use. We look at your system during the visit and tell you plainly whether we can build around it.</p></div></div></div>
-    <div class="qa"><button type="button">What does it cost?<svg><use href="#chev"/></svg></button><div class="more"><div><p>It depends on the desk. We work it out after the visit, and you see the price before anything is built.</p></div></div></div>
+    <div class="qa"><button type="button">What does it cost?<svg><use href="#chev"/></svg></button><div class="more"><div><p>The visit is free. The demo is free. If you do not like what you see, you owe us nothing. You only pay if you want it built into your office, and you will know the price before that work starts.</p></div></div></div>
     <div class="qa"><button type="button">Does my team need to be technical?<svg><use href="#chev"/></svg></button><div class="more"><div><p>No. If they can use email, they can use this. The drafted order sits next to the original, and your person clicks approve.</p></div></div></div>
-    <div class="qa"><button type="button">What happens when it gets one wrong?<svg><use href="#chev"/></svg></button><div class="more"><div><p>A person on your team approves every order before it is entered. When something does not match, it stops and asks instead of guessing.</p></div></div></div>
-    <div class="qa"><button type="button">Who else have you built this for?<svg><use href="#chev"/></svg></button><div class="more"><div><p>You would be one of our first. That is why the demo is free and built on your own documents.</p></div></div></div>
+    <div class="qa"><button type="button">What if it gets something wrong?<svg><use href="#chev"/></svg></button><div class="more"><div><p>Every entry goes through two checks. First the software checks its own work, and if something does not match, it stops and asks instead of guessing. Then someone on your team approves it before it goes in. And it does not get tired or rush at the end of a long day, the way any of us can.</p></div></div></div>
+    <div class="qa"><button type="button">What do you need from us?<svg><use href="#chev"/></svg></button><div class="more"><div><p>About 15 minutes with the people who do the work. You do not have to send anything or get anything ready. We stay out of the way.</p></div></div></div>
   </div>
 </div></section>
 
 <section class="final night" id="cta"><div class="w" style="position:relative">
   <svg class="mark" data-r><use href="#logo"/></svg>
-  <h2 data-r>Give us 15 minutes <em>at one desk.</em></h2>
-  <p class="lead" style="margin-left:auto;margin-right:auto" data-r>We will tell you straight what is worth building first, and what is not.</p>
+  <h2 data-r>Show us your office. <em>We will find the time.</em></h2>
+  <p class="lead" style="margin-left:auto;margin-right:auto" data-r>Fifteen minutes, free, anywhere in Dallas Fort Worth. We will tell you straight what is worth building and what is not.</p>
   <div class="acts" data-r><a class="pill" href="mailto:orbilera@gmail.com?subject=Book%20a%20visit" data-visit><i><svg><use href="#cal"/></svg></i>Book a visit</a><a href="#how">See how it works →</a></div>
 </div></section>
 
@@ -383,7 +388,7 @@ footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer .br
   <div><a class="brand" href="#top"><svg><use href="#logo"/></svg>Orbilera</a><p style="margin-top:14px;max-width:340px">Software that takes the retyping off your office team. Built in Dallas Fort Worth.</p></div>
   <div><h5>Talk to us</h5><ul><li><a href="mailto:orbilera@gmail.com?subject=Book%20a%20visit" data-visit>Book a visit</a></li></ul></div>
   <div><h5>What we build</h5><ul><li><a href="/order-entry-automation/">Order entry automation</a></li><li><a href="/invoice-automation/">Invoice automation</a></li><li><a href="/custom-software-dallas/">Custom software in Dallas</a></li><li><a href="/software-for-distributors/">For distributors</a></li><li><a href="/software-for-manufacturers/">For manufacturers</a></li><li><a href="/software-for-contractors/">For contractors</a></li></ul></div>
-  <div><h5>On this page</h5><ul><li><a href="#demo">See it work</a></li><li><a href="#hours">Your hours</a></li><li><a href="#faq">Questions</a></li></ul><p style="margin-top:18px">© 2026 Orbilera</p></div>
+  <div><h5>On this page</h5><ul><li><a href="#demo">See it work</a></li><li><a href="#day">Your day</a></li><li><a href="#faq">Questions</a></li></ul><p style="margin-top:18px">© 2026 Orbilera</p></div>
 </div></footer>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Book a visit"><div class="box">
@@ -450,8 +455,15 @@ $$('.tab').forEach(t=>t.onclick=()=>{load(t.dataset.d);play()});
 $$('[data-tab]').forEach(a=>a.addEventListener('click',()=>{load(a.dataset.tab);play()}));
 if(still||!('IntersectionObserver' in window)){$$('.ln,.fd,#mail',P).forEach(e=>e.classList.add('on'));P.classList.add('done')}
 else{new IntersectionObserver(e=>vis=e[0].isIntersecting,{threshold:.2}).observe(P);play()}
-// Hours calculator: orders a week x minutes each x 52 weeks.
-(()=>{const o=$('#co'),m=$('#cm');const upd=()=>{const h=o.value*m.value*52/60;$('#ch').textContent=(h>=100?Math.round(h/10)*10:Math.round(h)).toLocaleString('en-US');$('#cw').textContent=Math.max(1,Math.round(h/40));$('#cov').textContent=o.value;$('#cmv').textContent=m.value};o.oninput=m.oninput=upd;upd()})();
+// Day picker: one job at a time, how it goes now and what we can build.
+(()=>{const T=[
+['Someone opens the email, reads the PDF and types every line into your system.','The order is already filled in. Your person checks it and clicks approve.'],
+['Someone reads the request, looks up each item and types up the quote.','The request is read and the quote is drafted, ready to check and send.'],
+['Someone finds the purchase order and compares it with the bill, line by line.','The lines are already matched. Anything that does not agree is marked.'],
+['Someone reads the handwriting, does the math and types it all in.','Take a photo. The sheet is read, the math is checked and the entry is ready to approve.'],
+['Someone adds up every punch by hand before payroll can start.','The hours are added up in seconds, and a missing punch is marked.'],
+['Someone copies numbers from a few places and rebuilds the same report.','The report puts itself together from the numbers you already have.']];
+const b=$$('#jobs button'),s=$('#swap');b.forEach((e,i)=>e.onclick=()=>{b.forEach(x=>x.setAttribute('aria-pressed',x===e));$('#was').textContent=T[i][0];$('#now').textContent=T[i][1];s.classList.remove('go');void s.offsetWidth;s.classList.add('go')})})();
 // Book a visit. Google's booking page shows the real openings, takes the details and sends the invitation.
 (()=>{const sh=$('#sheet'),fr=$('#gframe');
 const open=()=>{if(!fr.src)fr.src=fr.dataset.src;sh.classList.add('on');document.body.style.overflow='hidden';$('#sx').focus({preventScroll:true})},close=()=>{sh.classList.remove('on');document.body.style.overflow=''};
