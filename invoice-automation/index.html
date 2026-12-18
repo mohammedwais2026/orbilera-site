@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://calendar.google.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e34m4Yj/XknAGGOaYXiZhlVQIhKxNF7MvzOpHEYcRUA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://calendar.google.com; connect-src https://docs.google.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Invoice and Accounts Payable Automation, Dallas | Orbilera</title>
@@ -79,4 +79,12 @@ section{position:relative;padding:clamp(72px,10vw,128px) 0}
 <section><div class="w"><h2 style="margin-bottom:20px">More of what we build</h2><div class="more"><a href="/order-entry-automation/">Order entry automation<span aria-hidden="true">→</span></a><a href="/custom-software-dallas/">Custom software in Dallas<span aria-hidden="true">→</span></a><a href="/software-for-distributors/">For distributors<span aria-hidden="true">→</span></a><a href="/software-for-manufacturers/">For manufacturers<span aria-hidden="true">→</span></a><a href="/software-for-contractors/">For contractors<span aria-hidden="true">→</span></a></div></div></section></div>
 <section class="end night"><div class="w"><h2>See it work <em>before you decide.</em></h2><p class="lead">Pick a day and time. We come to your office anywhere in Dallas Fort Worth.</p><a class="pill" href="/#visit">Book a visit</a></div></section></main>
 <footer class="foot"><div class="w"><a class="brand" href="/"><svg aria-hidden="true"><use href="#logo"/></svg>Orbilera</a><span>Serving Dallas Fort Worth. © 2026 Orbilera</span></div></footer>
+<script>const T=(()=>{const U='https://docs.google.com/forms/d/e/1FAIpQLSfAFA2x199Xt0WxY6JlapMdno_ZvEPR9nx_HiAq7r5B8wcBJA/formResponse';
+let off=false,sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36),from='direct';
+try{if(/[?&]me=1/.test(location.search))localStorage.setItem('omit','1');off=localStorage.getItem('omit')==='1';sid=sessionStorage.getItem('sid')||sid;sessionStorage.setItem('sid',sid)}catch(e){}
+try{if(document.referrer)from=new URL(document.referrer).host}catch(e){}
+const pg=location.host+location.pathname+' | '+from+' | '+(innerWidth<700?'phone':'computer');
+return(ev,f,v)=>{if(off)return;const b=new URLSearchParams({'entry.137482191':sid,'entry.1882219097':ev,'entry.1859354003':f||'','entry.303262484':v||'','entry.578951710':pg});
+try{if(!(navigator.sendBeacon&&navigator.sendBeacon(U,b)))fetch(U,{method:'POST',mode:'no-cors',body:b,keepalive:true})}catch(e){}}})();
+T('view');</script>
 </body></html>

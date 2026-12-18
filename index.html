@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-hmSU1l6rgANJjyJjdqI5DSyZI8cwNNItGa/Qqhq5MD8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://calendar.google.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-EbdMV+hEcZ/N6nRQz7nSa8W03jEo3PH5h4ouVn48Ty0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://calendar.google.com; connect-src https://docs.google.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orbilera | Custom Software and Automation, Dallas Fort Worth</title>
@@ -197,6 +197,18 @@ footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer .br
 .sheet h3{font-size:34px;line-height:1.05}.sheet .sub{color:#a59f93;margin:8px 0 20px;font-size:15.5px}
 #gframe{display:block;width:100%;height:min(680px,calc(100dvh - 250px));min-height:420px;border:0;border-radius:16px;background:#fff}
 @media(max-width:600px){.sheet{padding:8px}.sheet .box{padding:18px 12px;max-height:calc(100dvh - 16px);border-radius:22px}.sheet h3{font-size:29px}.sheet .sub{font-size:15px;margin:6px 0 14px}#gframe{height:calc(100dvh - 205px)}.sheet .tiny{margin-top:12px}}
+.vq .stepn{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#8d877c;margin-bottom:10px}
+.vq .dots{display:flex;gap:6px;margin:0 0 18px}.vq .dots i{height:3px;flex:1;border-radius:2px;background:rgba(235,232,225,.16)}.vq .dots i.on{background:#ebe8e1}
+#vf{display:grid;gap:16px;max-width:560px}#vf label,#vf legend{display:block;font-size:14.5px;color:#c9c4b9}#vf label small{color:#8d877c;margin-left:6px}
+#vf input[type=text],#vf input[type=tel],#vf textarea{display:block;width:100%;margin-top:7px;padding:13px 14px;min-height:48px;border-radius:12px;border:1px solid rgba(235,232,225,.2);background:rgba(235,232,225,.06);color:#ebe8e1;font:inherit;font-size:16px}
+#vf textarea{min-height:84px;resize:vertical}#vf input:focus,#vf textarea:focus{outline:2px solid #ebe8e1;outline-offset:1px}
+#vf fieldset{border:0;padding:0;margin:0}#vf .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+#vf .opts label{position:relative}#vf .opts input{position:absolute;opacity:0;inset:0}#vf .opts span{display:block;padding:12px 16px;min-height:46px;border-radius:24px;border:1px solid rgba(235,232,225,.24);color:#ebe8e1;cursor:pointer}
+#vf .opts input:checked+span{background:#ebe8e1;color:#121214;border-color:#ebe8e1}#vf .opts input:focus-visible+span{outline:2px solid #ebe8e1;outline-offset:2px}
+#vf .bad input[type=text],#vf .bad textarea,#vf fieldset.bad .opts span{border-color:#e0a09a}
+#vf .row{display:flex;gap:10px;align-items:center;margin-top:4px}#vf button{min-height:48px;padding:0 24px;border-radius:26px;font:inherit;font-size:15.5px;cursor:pointer}
+#vnext{background:#ebe8e1;color:#121214;border:0;font-weight:500}#vback{background:none;color:#ebe8e1;border:1px solid rgba(235,232,225,.28)}
+#verr{color:#e0a09a;font-size:14px;min-height:1px}[hidden]{display:none!important}
 .sheet .tiny{font-size:13px;color:#8d877c;margin-top:16px}.sheet .tiny a{color:#ebe8e1;border-bottom:1px solid rgba(235,232,225,.3)}
 /* phone and tablet */
 @media(max-width:1020px){.sh nav,.sh .txt{display:none}
@@ -391,11 +403,35 @@ footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer .br
   <div><h5>On this page</h5><ul><li><a href="#demo">See it work</a></li><li><a href="#day">Your day</a></li><li><a href="#faq">Questions</a></li></ul><p style="margin-top:18px">© 2026 Orbilera</p></div>
 </div></footer>
 
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Book a visit"><div class="box">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Book a visit"><div class="box vq">
   <button class="x" id="sx" type="button" aria-label="Close">×</button>
-  <h3>Pick a day and time.</h3><p class="sub">Fifteen minutes at your office, anywhere in Dallas Fort Worth. Free, and no obligation.</p>
-  <iframe id="gframe" title="Pick a day and time" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2CCi2n5n-s_sf-lx4D26C-ZI4XNYoyQ_C2YBhyyVq_dbg24_qs677B9A2dfX6MdkTlItL4fn8v?gv=true"></iframe>
-  <p class="tiny">Calendar not showing? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2CCi2n5n-s_sf-lx4D26C-ZI4XNYoyQ_C2YBhyyVq_dbg24_qs677B9A2dfX6MdkTlItL4fn8v" target="_blank" rel="noopener">Open it in a new tab</a> or <a href="mailto:orbilera@gmail.com?subject=Book%20a%20visit">send an email</a>.</p>
+  <p class="stepn" id="vn">Step 1 of 3</p>
+  <h3 id="vh">Tell us about your company.</h3><p class="sub">Fifteen minutes at your office, anywhere in Dallas Fort Worth. Free, and no obligation.</p>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <form id="vf" novalidate>
+    <div class="vstep">
+      <label>Company name<input type="text" name="company" required autocomplete="organization"></label>
+      <label>What does your company do?<input type="text" name="does" required></label>
+      <fieldset><legend>How many people work there?</legend><div class="opts">
+        <label><input type="radio" name="staff" value="Under 20" required><span>Under 20</span></label>
+        <label><input type="radio" name="staff" value="20 to 49"><span>20 to 49</span></label>
+        <label><input type="radio" name="staff" value="50 to 250"><span>50 to 250</span></label>
+        <label><input type="radio" name="staff" value="Over 250"><span>Over 250</span></label>
+      </div></fieldset>
+    </div>
+    <div class="vstep" hidden>
+      <label>What does your team type in by hand today?<small>Optional</small><textarea name="typing"></textarea></label>
+      <label>Office address<input type="text" name="address" required autocomplete="street-address"></label>
+      <label>Best phone number<small>Optional</small><input type="tel" name="phone" autocomplete="tel"></label>
+    </div>
+    <p id="verr" role="alert"></p>
+    <div class="row"><button type="button" id="vback" hidden>Back</button><button type="submit" id="vnext">Continue</button></div>
+    <p class="tiny">Your answers are saved as you go, so we arrive prepared.</p>
+  </form>
+  <div id="vcal" hidden>
+    <iframe id="gframe" title="Pick a day and time" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2CCi2n5n-s_sf-lx4D26C-ZI4XNYoyQ_C2YBhyyVq_dbg24_qs677B9A2dfX6MdkTlItL4fn8v?gv=true"></iframe>
+    <p class="tiny">Calendar not showing? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2CCi2n5n-s_sf-lx4D26C-ZI4XNYoyQ_C2YBhyyVq_dbg24_qs677B9A2dfX6MdkTlItL4fn8v" target="_blank" rel="noopener">Open it in a new tab</a> or <a href="mailto:orbilera@gmail.com?subject=Book%20a%20visit">send an email</a>.</p>
+  </div>
 </div></div>
 
 
@@ -464,13 +500,35 @@ else{new IntersectionObserver(e=>vis=e[0].isIntersecting,{threshold:.2}).observe
 ['Someone adds up every punch by hand before payroll can start.','The hours are added up in seconds, and a missing punch is marked.'],
 ['Someone copies numbers from a few places and rebuilds the same report.','The report puts itself together from the numbers you already have.']];
 const b=$$('#jobs button'),s=$('#swap');b.forEach((e,i)=>e.onclick=()=>{b.forEach(x=>x.setAttribute('aria-pressed',x===e));$('#was').textContent=T[i][0];$('#now').textContent=T[i][1];s.classList.remove('go');void s.offsetWidth;s.classList.add('go')})})();
-// Book a visit. Google's booking page shows the real openings, takes the details and sends the invitation.
-(()=>{const sh=$('#sheet'),fr=$('#gframe');
-const open=()=>{if(!fr.src)fr.src=fr.dataset.src;sh.classList.add('on');document.body.style.overflow='hidden';$('#sx').focus({preventScroll:true})},close=()=>{sh.classList.remove('on');document.body.style.overflow=''};
-$$('[data-visit]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
-// The other pages link to /#visit, which opens the calendar.
-if(location.hash==='#visit')open();
-$('#sx').onclick=close;sh.addEventListener('click',e=>{if(e.target===sh)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
+// What happens on the visit form is written to a private sheet of ours, one line per step, so we can see where people stop.
+// Opening any page once with ?me=1 turns this off in that browser.
+const T=(()=>{const U='https://docs.google.com/forms/d/e/1FAIpQLSfAFA2x199Xt0WxY6JlapMdno_ZvEPR9nx_HiAq7r5B8wcBJA/formResponse';
+let off=false,sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36),from='direct';
+try{if(/[?&]me=1/.test(location.search))localStorage.setItem('omit','1');off=localStorage.getItem('omit')==='1';sid=sessionStorage.getItem('sid')||sid;sessionStorage.setItem('sid',sid)}catch(e){}
+try{if(document.referrer)from=new URL(document.referrer).host}catch(e){}
+const pg=location.host+location.pathname+' | '+from+' | '+(innerWidth<700?'phone':'computer');
+return(ev,f,v)=>{if(off)return;const b=new URLSearchParams({'entry.137482191':sid,'entry.1882219097':ev,'entry.1859354003':f||'','entry.303262484':v||'','entry.578951710':pg});
+try{if(!(navigator.sendBeacon&&navigator.sendBeacon(U,b)))fetch(U,{method:'POST',mode:'no-cors',body:b,keepalive:true})}catch(e){}}})();
+T('view');
+// Book a visit. Two short steps of questions, then Google's booking page, which shows the real openings and sends the invitation.
+(()=>{const sh=$('#sheet'),fr=$('#gframe'),f=$('#vf'),steps=$$('.vstep'),cal=$('#vcal'),err=$('#verr'),HEAD=['Tell us about your company.','A little about the work.','Pick a day and time.'];
+let at=0,last='',on=false;const seen={};
+const show=i=>{at=i;steps.forEach((s,j)=>s.hidden=j!==i);f.hidden=i>1;cal.hidden=i<2;err.textContent='';$('#vn').textContent='Step '+(i+1)+' of 3';$('#vh').textContent=HEAD[i];$('#vback').hidden=i!==1;$$('.dots i').forEach((d,j)=>d.classList.toggle('on',j<=i));
+if(i===2){if(!fr.src)fr.src=fr.dataset.src;T('calendar')}else{const x=steps[i].querySelector('input,textarea');if(x)x.focus({preventScroll:true})}sh.querySelector('.box').scrollTop=0};
+const open=w=>{sh.classList.add('on');document.body.style.overflow='hidden';on=true;T('open',w);show(at)},close=()=>{if(!on)return;sh.classList.remove('on');document.body.style.overflow='';on=false;T('close','step '+(at+1),last)};
+$$('[data-visit]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a.textContent.trim())}));
+f.addEventListener('focusin',e=>{const n=e.target.name;if(!n)return;last=n;if(!seen[n]){seen[n]=1;T('focus',n)}});
+f.addEventListener('change',e=>{const n=e.target.name;if(n){T('filled',n);err.textContent='';const p=e.target.closest('fieldset,label');if(p)p.classList.remove('bad')}});
+f.addEventListener('submit',e=>{e.preventDefault();const s=steps[at],v={},miss=[];
+s.querySelectorAll('[name]').forEach(x=>{if(x.type==='radio'){if(x.checked)v[x.name]=x.value;else if(!(x.name in v))v[x.name]=''}else v[x.name]=x.value.trim()});
+s.querySelectorAll('[required]').forEach(x=>{const bad=!v[x.name];(x.closest('fieldset')||x.closest('label')).classList.toggle('bad',bad);if(bad)miss.push(x.name)});
+if(miss.length){err.textContent='Please fill in the marked boxes.';T('invalid','step '+(at+1),miss.join(', '));const x=s.querySelector('[name="'+miss[0]+'"]');if(x)x.focus();return}
+T('step',String(at+1),JSON.stringify(v));show(at+1)});
+$('#vback').onclick=()=>{T('back','step '+(at+1));show(0)};
+// The other pages link to /#visit, which opens the form.
+if(location.hash==='#visit')open('link from another page');
+$('#sx').onclick=close;sh.addEventListener('click',e=>{if(e.target===sh)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('pagehide',()=>{if(on)T('leave','step '+(at+1),last)})})();
 </script>
 </body>
 </html>
